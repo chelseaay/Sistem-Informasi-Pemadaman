@@ -75,3 +75,33 @@ Menyimpan jadwal pemadaman terencana dan penanda (*flag*) pengiriman notifikasi 
 | id_jadwal | id_gardu | tanggal_kegiatan | waktu_mulai | waktu_selesai | keterangan_jadwal | notif_h1_terkirim | notif_3jam_terkirim | notif_1jam_terkirim |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `1` | `GD-001` | `2026-12-20` | `09:00:00` | `12:00:00` | Pemeliharaan rutin trafo distribusi | `1` | `0` | `0` |
+
+
+
+
+Data Pelanggan (tb_pelanggan)
+
+id_pelanggan (VARCHAR 12, Primary Key) — Nomor meteran PLN untuk login.
+nama_pelanggan (VARCHAR 100) — Nama lengkap pelanggan.
+no_telepon (VARCHAR 15) — Nomor HP aktif pelanggan.
+alamat (TEXT) — Alamat rumah pelanggan.
+password (VARCHAR 255) — Kata sandi akun.
+id_gardu (VARCHAR 10, Foreign Key) — Penghubung pelanggan ke wilayah gardu listriknya.
+push_subscription (TEXT) — Token izin browser HP/laptop untuk menerima Web Push Notification.
+Data Gardu (tb_gardu)
+id_gardu (VARCHAR 10, Primary Key) — Kode unik gardu di sistem (contoh: GD-001).
+kode_gardu (VARCHAR 20) — Kode teknis gardu lapangan.
+nama_gardu (VARCHAR 100) — Nama wilayah gardu.
+lokasi_gardu (VARCHAR 150) — Kecamatan/kelurahan lokasi gardu.
+cakupan_area (TEXT) — Daftar jalan/perumahan yang dialiri gardu tersebut.
+status_gardu (ENUM) — Status listrik (Normal, Terjadwal Padam, Gangguan).
+Data Jadwal Pemadaman (tb_jadwal_pemadaman)
+id_jadwal (INT Auto Increment, Primary Key) — Nomor urut jadwal.
+id_gardu (VARCHAR 10, Foreign Key) — Gardu yang mengalami pemadaman.
+tanggal_kegiatan (DATE) — Tanggal pemadaman berlangsung.
+waktu_mulai (TIME) — Jam mulai listrik padam.
+waktu_selesai (TIME) — Estimasi jam listrik menyala kembali.
+keterangan_jadwal (TEXT) — Penyebab/alasan pemadaman.
+notif_h1_terkirim (TINYINT) — Penanda notifikasi H-1 hari sudah terkirim (0 = belum, 1 = sudah).
+notif_3jam_terkirim (TINYINT) — Penanda notifikasi H-3 jam sudah terkirim (0 = belum, 1 = sudah).
+notif_1jam_terkirim (TINYINT) — Penanda notifikasi H-1 jam sudah terkirim (0 = belum, 1 = sudah).
